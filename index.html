@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Легенда дня Святого Валентина</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1em;
+            font-style: italic;
+        }
+
+        .hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.6);
+            animation: float 6s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .legend-section {
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+        }
+
+        .legend-section:nth-child(1) { animation-delay: 0.2s; }
+        .legend-section:nth-child(2) { animation-delay: 0.4s; }
+        .legend-section:nth-child(3) { animation-delay: 0.6s; }
+        .legend-section:nth-child(4) { animation-delay: 0.8s; }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .legend-section h2 {
+            color: #f5576c;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon {
+            font-size: 1.2em;
+        }
+
+        .legend-section p {
+            color: #333;
+            line-height: 1.8;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .quote {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 20px;
+            border-left: 4px solid #f5576c;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-style: italic;
+            color: #555;
+        }
+
+        .timeline {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            align-items: flex-start;
+        }
+
+        .timeline-date {
+            background: #f5576c;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            white-space: nowrap;
+            font-size: 0.9em;
+        }
+
+        .timeline-text {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 30px 40px;
+            text-align: center;
+            color: #666;
+            border-top: 2px solid #f093fb;
+        }
+
+        .footer p {
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .legend-section h2 {
+                font-size: 1.4em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="hearts" id="hearts"></div>
+            <h1>💕 Легенда дня Святого Валентина</h1>
+            <p>Історія кохання, що пережила століття</p>
+        </div>
+
+        <div class="content">
+            <div class="legend-section">
+                <h2><span class="icon">⛪</span>Хто був Святий Валентин?</h2>
+                <p>Святий Валентин був християнським священником, який жив у Римі в III столітті нашої ери, під час правління імператора Клавдія II. За легендою, він таємно вінчав закоханих солдатів, незважаючи на заборону імператора, який вважав, що неодружені воїни краще воюють.</p>
+            </div>
+
+            <div class="legend-section">
+                <h2><span class="icon">💌</span>Перший валентинка</h2>
+                <p>Коли Валентина ув'язнили за непокору імператорському указу, він закохався в дочку свого тюремника. Перед стратою 14 лютого 269 року він написав їй прощальний лист, підписаний «Від твого Валентина» — фраза, що стала символом дня закоханих.</p>
+                
+                <div class="quote">
+                    "Від твого Валентина" — ці слова, написані понад 1700 років тому, досі живуть у серцях закоханих по всьому світу.
+                </div>
+            </div>
+
+            <div class="legend-section">
+                <h2><span class="icon">📅</span>Як свято поширилося світом</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date">269 р.</div>
+                        <div class="timeline-text">Страта Святого Валентина 14 лютого</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">496 р.</div>
+                        <div class="timeline-text">Папа Геласій I офіційно встановив День Святого Валентина</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">XIV ст.</div>
+                        <div class="timeline-text">Свято стає популярним у Англії та Франції</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">1840-ві</div>
+                        <div class="timeline-text">Масове виробництво валентинок у США</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Сьогодні</div>
+                        <div class="timeline-text">Свято відзначають у понад 50 країнах світу</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="legend-section">
+                <h2><span class="icon">❤️</span>Символ справжнього кохання</h2>
+                <p>День Святого Валентина нагадує нам про силу кохання, яке долає всі перешкоди. Валентин пожертвував своїм життям заради щастя закоханих, показавши, що любов сильніша за страх і смерть.</p>
+                <p>Сьогодні мільйони людей по всьому світу обмінюються валентинками, дарують квіти і визнаються в коханні, продовжуючи традицію, що народилася з акту мужності та відданості понад 17 століть тому.</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>💝 Нехай ваше кохання буде таким же вічним, як ця легенда 💝</p>
+            <p style="font-size: 0.9em; margin-top: 15px;">День Святого Валентина — 14 лютого</p>
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts animation
+        function createHeart() {
+            const heartsContainer = document.getElementById('hearts');
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.fontSize = (Math.random() * 10 + 15) + 'px';
+            heartsContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+
+        // Generate hearts periodically
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>
